@@ -171,3 +171,5 @@ correctness, network identity, multi-hop delegation chains, concurrency, or the
 truth of anything a record points at. It cannot tell you whether a given gateway
 implementation is correct — only whether it behaves like this table on these
 inputs.
+
+Checker scripts moved to https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/9250ad41f6d79f1d20bc7b971326e7e7e9f93666/aikr-checker pinned by commit 9250ad41f6d79f1d20bc7b971326e7e7e9f93666 with SHA256SUMS in that folder.
