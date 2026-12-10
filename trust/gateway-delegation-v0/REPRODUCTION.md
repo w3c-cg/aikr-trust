@@ -147,7 +147,7 @@ Every file is LF line endings (`.gitattributes` enforces it on checkout).
 `expected.json` and the fixtures are UTF-8 without a BOM.
 
 The manifest itself is timestamped: `SHA256SUMS.ots` is an OpenTimestamps proof
-committing to `SHA256SUMS` (149 files). While the attestation is still pending
+committing to the previous `SHA256SUMS` manifest (158 lines, before the checker scripts moved out). The regenerated manifest in this revision is not yet covered by that proof or by `SHA256SUMS.sig`; both cover the previous manifest only, pending re-signing and a refreshed timestamp. While the attestation is still pending
 in Bitcoin, `ots info SHA256SUMS.ots` shows the four calendar attestations and
 **`ots verify` exits non-zero by design** — it reports "pending", not "invalid".
 Once a block includes it, `ots upgrade SHA256SUMS.ots` completes the proof and
@@ -173,3 +173,5 @@ implementation is correct — only whether it behaves like this table on these
 inputs.
 
 Checker scripts moved to https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/9250ad41f6d79f1d20bc7b971326e7e7e9f93666/aikr-checker pinned by commit 9250ad41f6d79f1d20bc7b971326e7e7e9f93666 with SHA256SUMS in that folder.
+Checker: fetch commit 9250ad41f6d79f1d20bc7b971326e7e7e9f93666 from https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026 , verify from that repository root with `sha256sum -c aikr-checker/SHA256SUMS` (16 files, all OK), then run the checker from `aikr-checker/`. The checker `SHA256SUMS` file itself hashes to `2ee355c6c237e335592bae48fda33c80596908175b82a2b45d2cf33ecf825ff9`.
+

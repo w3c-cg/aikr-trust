@@ -187,3 +187,5 @@ The six comments in #35 come from an implementation that runs a clause-level gat
 Corrections are welcome as an issue on this repository with the file name in the title, or as a pull request. Cases where two implementations disagree are the most useful: a disagreement either fixes a row or shows where the policy boundary sits.
 
 Checker scripts moved to https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/9250ad41f6d79f1d20bc7b971326e7e7e9f93666/aikr-checker pinned by commit 9250ad41f6d79f1d20bc7b971326e7e7e9f93666 with SHA256SUMS in that folder.
+Checker: fetch commit 9250ad41f6d79f1d20bc7b971326e7e7e9f93666 from https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026 , verify from that repository root with `sha256sum -c aikr-checker/SHA256SUMS` (16 files, all OK), then run the checker from `aikr-checker/`. The checker `SHA256SUMS` file itself hashes to `2ee355c6c237e335592bae48fda33c80596908175b82a2b45d2cf33ecf825ff9`.
+
