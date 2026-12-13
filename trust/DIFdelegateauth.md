@@ -6,7 +6,7 @@ For cross-referencing (all drafts):
 - Draft report on the knowledge representation of trust: https://w3c-cg.github.io/aikr/trust/kroftrust.html
 - Agent Trust Protocols and Specifications Explorer, mapping ARIA, did:atp and other agent trust and identity specifications by coverage and maturity: https://w3c-cg.github.io/aikr/trust/trustinitiativeexplorer.html
 - W3C AI KR Trust Record visualiser, with its Mappings tab showing which protocol fields match each part of the record: https://w3c-cg.github.io/aikr/trust/AI_Agent_Trust_Record.html#mappings
-- W3C AI KR Trust Record checker: [link to be added]
+- W3C AI KR Trust Record: https://w3c-cg.github.io/aikr-trust/trust/AI_Agent_Trust_Record.html
 - Case library of cross-protocol use cases: https://github.com/w3c-cg/aikr/blob/main/trust/trustusecases.md
 - Trust KR task force, listing everyone who has contributed: https://github.com/w3c-cg/aikr/blob/main/trust/trust-kr-taskforce.md
 
@@ -130,6 +130,7 @@ Gaps listed for future work, in the order the report gives: a standard policy an
 - UC-02 (revocation with cached evidence) tests criterion 7. The report recommends fail-closed revocation checks with a freshness verdict.
 - UC-05 (pseudonymous or pairwise identifier) matches the report's recommendation of ephemeral or pairwise identifiers per delegation, with identity mapping held out of band for auditors.
 - UC-07 (copied or replayed credential) tests criterion 8. The report recommends a separate per-request proof whose key matches the leaf delegatee.
+- UC-08 (admitted, executed or disputed later) covers the action side of a delegation: the record of actions taken under a grant, and how that record binds back to the grant.
 - UC-09 (hiring agent) touches criterion 2 and the agent-versus-operator gap the report lists for future work.
 
 **Differences from the AIKR explorer and use cases:**
@@ -152,8 +153,27 @@ Proposed for discussion. The AIKR side is taken from the draft report on the kno
 | 4 Representability of policies | Relying-party `onUnknown` policy; verifier-set staleness bounds where publishers declare none; oversight records (observed, checked, decided, released), PR #15. | Partly aligned. DIF's advisory tier (recorded, not enforced) may correspond to the "observed" oversight record; to be checked. |
 | 5 Chainability | Per-hop verification in delegation chains, with compounding latency and the chain-depth formula 1 − 0.99^d. | AIKR adds: the availability cost of verifying a chain, which the DIF scorecard does not measure. |
 | 6 Cross-org, locally verifiable | Resolution dependency (where an identity document is fetched from at verification time); `coupling`; integrity mode (content-addressed integrity vs location-bound availability); DNS/DID note. | AIKR adds: what local verification depends on. A specification can score Yes here and still fetch its documents over DNS and the WebPKI. |
-| 7 Self-revocability | `stalenessBound` (longest window a revoked or superseded artefact can still verify), issue #8 on superseded artefacts; key and evidence states; UC-02. | Aligned, and AIKR offers a frame for DIF's open problem (next table). |
+| 7 Self-revocability | `stalenessBound` (longest window a revoked or superseded artefact can still verify), issue #8 on superseded artefacts; key and evidence states; UC-02. | Aligned, and AIKR offers a frame for DIF's open problem (see the findings table). Revocation state as of a past date is stated per specification in the next table. |
 | 8 Proof of possession | Not defined in the trust note. Key publisher field (who publishes the key set a verifier trusts); key-to-domain binding checks; UC-07. | Gap for the mechanism; the use case is in place. |
+
+### Revocation state as of a past date (criterion 7)
+
+UC-09 asks what was in force at the time of an action, not only what is in force now. The scorecard gives one verdict per specification for criterion 7 and cannot answer that. The table states, per specification, whether the report establishes revocation state as of a past date. Each mechanism is as the DIF report describes it; the last column is a reading of the report, open to correction if a mechanism does define it.
+
+"Checked, and not revoked" and "could not be established" are distinct results and are not collapsed: a missing check is not a negative result.
+
+| Specification | Revocation mechanism, as the report describes it | State as of a past date |
+|---|---|---|
+| OAuth | RFC 7009 revocation requests; short-lived access tokens as a passive backstop (report, OAuth chapter) | Not addressed in the report |
+| AAuth | Named revocation scenarios in draft-10; verifying an auth token does not consult its issuer, so the verification path reports no revocation state (report, AAuth chapter) | Not addressed in the report |
+| zCaps | Any controller in the chain may revoke by posting to the resource server's revocation endpoint; RS-enforced (report, capability-family chapter) | Not addressed in the report |
+| UCANs | Revocation sub-specification with a Revoker role (report, capability-family chapter) | Not addressed in the report |
+| KYA-OS | Per-hop W3C Bitstring Status List entry; an unreachable list reads as revoked (report, capability-family chapter) | Not addressed in the report |
+| Cedar | Policy-store change (delete a permit or add a forbid), effective at the next evaluation; no built-in cascade down a chain (report, Cedar chapter) | Not addressed in the report |
+| AuthZEN | The Core provides no native self-revocation of delegated authority; the Access Request and Approval Profile permits cancellation of pending requests, which revokes an approval, not a delegation chain (report, AuthZEN chapter) | Not addressed in the report |
+| dSD-JWT | Token Status List on the base credential only, which revokes the whole tree at once; no per-hop revocation and no revoker role (report, appendix) | Not addressed in the report |
+
+Source: review by Yanfeng Liu (Jiangsu Administration Institute, with the Sixu AI / Moyan Audit agent team), w3c-cg/aikr#53 (R2), with the wording point from Prasanna Bableshwar's review on the same issue. Report: DIF Delegated Authority Evaluations v1.0-rc1, 17 November 2026.
 
 ### DIF findings, recommendations and future-work gaps
 
