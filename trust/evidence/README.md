@@ -46,7 +46,7 @@ If the intended use falls outside the conditions the finding was made under, the
 
 ## Where records live
 
-Each case's evidence is one file in this folder, named for the case (for example [uc-05.md](uc-05.md)), and linked from that case in [trustusecases.md](../trustusecases.md). Each record in the file can then be cited by its own pointer and digest, with its limits attached.
+Each case's evidence is one file in this folder, named for the case (for example [uc-05.md](uc-05.md)), and linked from that case in [trustusecases.md](../trustusecases.md). Each record in the file can then be cited by its own pointer and digest, with its limits attached. A record that belongs to no case is named for its subject and date, for example `payment-decisions-2026-12-29.md`, and listed under Other entries below.
 
 A later check of the same claim, such as a recount or rerun by another participant, goes in the same file as a separate finding, naming its type of verification. It does not replace or regrade the earlier record. A first-party record keeps independent verification at *not checked* until such a finding exists.
 
