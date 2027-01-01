@@ -100,7 +100,7 @@ Source: Larry Lewis, "Re: call for co chairs for the AI KR CG", 18 Nov 2026, tas
 | Protocol | What the protocol does | Left to the application | Evidence level |
 |---|---|---|---|
 | ARIA 1.0 / ARIA AP | Distinguishes the agent's stable DID from the identifier of each individual credential. Support for pairwise identifiers: to be confirmed. | To be completed | Stated by authors (Adolfo, 19 Nov) |
-| ATP (did:atp) | Pairwise identifiers. An independent implementer reproduced 11 of 11 identifier and pairwise-derivation test vectors. The authors note this does not cover DID resolution, DID Document verification, signatures or request binding. | To be completed | 3 for identifier syntax, fingerprints and pairwise derivation (w3c-cg/atp issue #8). Otherwise to be completed |
+| ATP (did:atp) | Pairwise identifiers. An independent implementer reproduced 11 of 11 identifier and pairwise-derivation test vectors. The authors note this does not cover DID resolution, DID Document verification, signatures or request binding. | To be completed | 3 for identifier syntax, fingerprints and pairwise derivation (w3c-cg/atp issue #8). Record: [evidence/uc-05.md](evidence/uc-05.md). Otherwise to be completed |
 | AMEP | Not addressed. AMEP takes keys for each role as input and does not define identifiers or pairwise derivation. | Identifier scheme (for example ARIA or did:atp). | Not applicable |
 | Other protocols | To be completed | | |
 
