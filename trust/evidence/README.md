@@ -63,4 +63,4 @@ The UC-05 record, posted on aikr#51 on 8 December 2026 by Brennan Zambo with Tet
 ## Other entries
 
 - A first-party model-replay record from the Council of AI (aikr#51, 7 December 2026): bounded first-party implementation evidence, independent verification *not checked*. It can be filed in its own file with its two pins as posted.
-- A first-party record of AI models deciding whether to pay requests, with an independent recount of its saved replies (public-aikr, 29 December 2026): the original stays *not checked*; the recount is a separate finding of type *recount*, not a reproduction.
+- [AI models deciding whether to pay requests, 29 December 2026](payment-decisions-2026-12-29.md), a first-party record with an independent recount of its saved replies (public-aikr): the original stays *not checked*; the recount is a separate finding of type *recount*, not a reproduction.
